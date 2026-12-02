@@ -49,7 +49,7 @@ craftdesk --version
 # x.y.z
 ```
 
-**Requirements:** Node.js >= 18.0.0, Git, npm or yarn
+**Requirements:** Node.js >= 20.0.0, Git, npm or yarn
 
 ### 1. Initialize a New Project
 
@@ -2023,7 +2023,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v3
         with:
-          node-version: '18'
+          node-version: '20'
 
       - name: Install CraftDesk CLI
         run: npm install -g craftdesk
@@ -2039,7 +2039,7 @@ jobs:
 
 ```yaml
 deploy:
-  image: node:18
+  image: node:20
   script:
     - npm install -g craftdesk
     - craftdesk install --production
@@ -2051,7 +2051,7 @@ deploy:
 ### Docker
 
 ```dockerfile
-FROM node:18
+FROM node:20
 
 # Install CraftDesk CLI
 RUN npm install -g craftdesk
