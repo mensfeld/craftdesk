@@ -1,0 +1,7 @@
+# zizmor configuration (https://docs.zizmor.sh/configuration/).
+rules:
+  # craftdesk has no local actions today, so this audit never fires here. It
+  # stays off so a future `uses: $/.github/actions/x` local action does not
+  # fail CI before that self-repository form is widely supported.
+  self-repository:
+    disable: true

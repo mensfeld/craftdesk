@@ -22,17 +22,23 @@ jobs:
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Setup Node.js
-        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '24.x'
-          cache: 'npm'
+          # A release job must not read a cache a prior run could have poisoned
+          # (zizmor cache-poisoning); setup-node's package-manager-cache
+          # defaults to true.
+          package-manager-cache: false
 
       # Trusted publishing needs npm >= 11.5.1. Pinned to 11 so a new npm major
       # (e.g. npm 12 dropping Node 20 support) cannot break releases.
       - name: Upgrade npm for trusted publishing
+        # zizmor: ignore[adhoc-packages]
         run: npm install -g npm@11
 
       - name: Install dependencies
@@ -59,7 +65,9 @@ jobs:
       # Optional: Bump version if input provided
       - name: Bump version
         if: github.event.inputs.version
-        run: npm version ${{ github.event.inputs.version }} --no-git-tag-version
+        env:
+          VERSION_INPUT: ${{ github.event.inputs.version }}
+        run: npm version "$VERSION_INPUT" --no-git-tag-version
 
       - name: Publish to NPM with provenance
         run: npm publish --access public
@@ -69,11 +77,13 @@ jobs:
         run: echo "version=$(node -p "require('./package.json').version")" >> $GITHUB_OUTPUT
 
       - name: Create summary
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
         run: |
           echo "## Published to NPM" >> $GITHUB_STEP_SUMMARY
           echo "" >> $GITHUB_STEP_SUMMARY
-          echo "**Package:** craftdesk@${{ steps.version.outputs.version }}" >> $GITHUB_STEP_SUMMARY
+          echo "**Package:** craftdesk@$VERSION" >> $GITHUB_STEP_SUMMARY
           echo "**Registry:** https://www.npmjs.com/package/craftdesk" >> $GITHUB_STEP_SUMMARY
           echo "**Provenance:** Enabled (OIDC-signed)" >> $GITHUB_STEP_SUMMARY
           echo "" >> $GITHUB_STEP_SUMMARY
-          echo "Install with: \`npm install -g craftdesk@${{ steps.version.outputs.version }}\`" >> $GITHUB_STEP_SUMMARY
+          echo "Install with: \`npm install -g craftdesk@$VERSION\`" >> $GITHUB_STEP_SUMMARY
