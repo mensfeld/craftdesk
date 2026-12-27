@@ -1,6 +1,13 @@
 # CraftDesk CLI
 
-> **Dependency management for AI capabilities** - Install, manage, and version control your Claude Code skills, agents, commands, hooks, and plugins.
+> [!WARNING]
+> **This project is archived and no longer maintained.**
+>
+> CraftDesk will get no new features, bug fixes or security updates, and issues and pull requests are closed. The code stays here for reference, and the published versions stay on npm, but I don't recommend using it in new projects.
+>
+> You are welcome to fork it under the terms of the MIT license. Thank you to everyone who used CraftDesk and contributed to it!
+
+**Dependency management for AI capabilities** - Install, manage, and version control your Claude Code skills, agents, commands, hooks, and plugins.
 
 The command-line interface for managing your Coding AI capabilities. Similar to npm for JavaScript or bundler for Ruby, CraftDesk CLI provides a complete package management solution for AI-powered development tools.
 
